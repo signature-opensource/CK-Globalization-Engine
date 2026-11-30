@@ -41,8 +41,7 @@ static class GlobalizationTestHelper
     /// <returns>The result.</returns>
     public static async Task<EngineResult> RunAsync( EngineConfiguration config, ImmutableConfigurationSection? appContext )
     {
-        // A new generated assembly per run (it is loaded by the test), and the configuration of the AppContext is not in
-        // the signature of the BinPath: the run is forced.
+        // A new generated assembly per run (it is loaded by the test), and the run is never skipped.
         config.GeneratedAssemblyName = EngineConfiguration.GeneratedAssemblyNamePrefix + DateTime.UtcNow.ToString( ".yMMdHHmsfffff" );
         config.ForceRun = true;
         return (await config.RunAsync( TestHelper.Monitor, appContextConfiguration: appContext )).ShouldNotBeNull( "The configuration is invalid." );
