@@ -24,12 +24,9 @@ public class IsolationTests
     [Test]
     public async Task empty_locales_produce_an_empty_installer_no_error_Async()
     {
-        var config = TestHelper.CreateDefaultEngineConfiguration();
-        config.AddAspect( new GlobalizationAspectConfiguration() );
-        config.FirstBinPath.AddAspect( new GlobalizationBinPathAspectConfiguration { ActiveCultures = "fr" } );
-        config.FirstBinPath.Types.Add( typeof( GlobalizationTranslationInstaller ) );   // NO SampleLocalePackage
+        var config = GlobalizationTestHelper.CreateConfiguration();   // NO SampleLocalePackage
 
-        var result = await config.RunSuccessfullyAsync();
+        var result = await GlobalizationTestHelper.RunSuccessfullyAsync( config, GlobalizationTestHelper.Ckonf( "\"fr\"" ) );
         var map = result.LoadMap();
         await using var services = map.CreateAutomaticServices();
         map.StObjs.Obtain<GlobalizationTranslationInstaller>().ShouldNotBeNull();        // carrier still present, no-op body

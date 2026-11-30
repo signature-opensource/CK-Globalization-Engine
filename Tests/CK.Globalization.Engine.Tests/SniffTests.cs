@@ -23,13 +23,10 @@ public class SniffTests
     [Test]
     public async Task no_config_sniffs_cultures_from_locale_filenames_Async()
     {
-        var config = TestHelper.CreateDefaultEngineConfiguration();
-        config.AddAspect( new GlobalizationAspectConfiguration() );
-        // NO GlobalizationBinPathAspectConfiguration => sniff mode (binCfg is null).
-        config.FirstBinPath.Types.Add( typeof( GlobalizationTranslationInstaller ) );
-        config.FirstBinPath.Types.Add( typeof( SniffLocalePackage ) );
+        // NO configuration => sniff mode (the defaults of the "Globalization" singleton).
+        var config = GlobalizationTestHelper.CreateConfiguration( typeof( SniffLocalePackage ) );
 
-        var result = await config.RunSuccessfullyAsync();
+        var result = await GlobalizationTestHelper.RunSuccessfullyAsync( config, null );
         var map = result.LoadMap();
         await using var services = map.CreateAutomaticServices();
 
@@ -43,14 +40,10 @@ public class SniffTests
     [Test]
     public async Task empty_active_cultures_line_also_sniffs_Async()
     {
-        var config = TestHelper.CreateDefaultEngineConfiguration();
-        config.AddAspect( new GlobalizationAspectConfiguration() );
-        // BinPath aspect present but ActiveCulturesLine empty => still sniff mode.
-        config.FirstBinPath.AddAspect( new GlobalizationBinPathAspectConfiguration { ActiveCultures = "" } );
-        config.FirstBinPath.Types.Add( typeof( GlobalizationTranslationInstaller ) );
-        config.FirstBinPath.Types.Add( typeof( SniffLocalePackageEs ) );
+        // The singleton is configured but its ActiveCultures is empty => still sniff mode.
+        var config = GlobalizationTestHelper.CreateConfiguration( typeof( SniffLocalePackageEs ) );
 
-        var result = await config.RunSuccessfullyAsync();
+        var result = await GlobalizationTestHelper.RunSuccessfullyAsync( config, GlobalizationTestHelper.Ckonf( "\"\"" ) );
         var map = result.LoadMap();
         await using var services = map.CreateAutomaticServices();
 
@@ -63,15 +56,11 @@ public class SniffTests
     [Test]
     public async Task explicit_active_cultures_restrict_unlisted_locale_files_Async()
     {
-        var config = TestHelper.CreateDefaultEngineConfiguration();
-        config.AddAspect( new GlobalizationAspectConfiguration() );
         // Explicit "fr" => strict allowlist. The fixture only ships de.jsonc, so de must NOT compile;
         // the merge handler logs "Ignoring translation file for 'de'…" and drops it.
-        config.FirstBinPath.AddAspect( new GlobalizationBinPathAspectConfiguration { ActiveCultures = "fr" } );
-        config.FirstBinPath.Types.Add( typeof( GlobalizationTranslationInstaller ) );
-        config.FirstBinPath.Types.Add( typeof( SniffLocalePackage ) );
+        var config = GlobalizationTestHelper.CreateConfiguration( typeof( SniffLocalePackage ) );
 
-        var result = await config.RunSuccessfullyAsync();
+        var result = await GlobalizationTestHelper.RunSuccessfullyAsync( config, GlobalizationTestHelper.Ckonf( "\"fr\"" ) );
         var map = result.LoadMap();
         await using var services = map.CreateAutomaticServices();
 
@@ -85,15 +74,12 @@ public class SniffTests
     [Test]
     public async Task bogus_locale_filename_is_skipped_without_crashing_the_build_Async()
     {
-        var config = TestHelper.CreateDefaultEngineConfiguration();
-        config.AddAspect( new GlobalizationAspectConfiguration() );
         // No ActiveCultures => sniff. BogusLocalePackage ships a real it.jsonc AND a junk xx-bogus.jsonc
         // (stem passes IsValidCultureName but throws CultureNotFoundException on EnsureNormalizedCultureInfo).
-        config.FirstBinPath.Types.Add( typeof( GlobalizationTranslationInstaller ) );
-        config.FirstBinPath.Types.Add( typeof( BogusLocalePackage ) );
+        var config = GlobalizationTestHelper.CreateConfiguration( typeof( BogusLocalePackage ) );
 
         // (a) The junk locale file does NOT crash the build (RunSuccessfully = no monitor.Error).
-        var result = await config.RunSuccessfullyAsync();
+        var result = await GlobalizationTestHelper.RunSuccessfullyAsync( config, null );
         var map = result.LoadMap();
         await using var services = map.CreateAutomaticServices();
 

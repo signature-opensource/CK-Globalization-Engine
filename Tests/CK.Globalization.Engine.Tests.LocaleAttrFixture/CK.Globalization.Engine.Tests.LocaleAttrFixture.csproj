@@ -7,9 +7,9 @@
   </PropertyGroup>
   <ItemGroup>
     <!-- The [LocalePackage] discovery attribute under test. -->
-    <ProjectReference Include="..\..\CK.Globalization.StObj\CK.Globalization.StObj.csproj" />
+    <ProjectReference Include="..\..\CK.Globalization.Abstractions\CK.Globalization.Abstractions.csproj" />
     <!-- IResourceGroup (this fixture plays the role of a real consumer package). -->
-    <PackageReference Include="CK.ResourceSpace.Abstractions" Version="32.0.0-0.uc.4.ci.46" />
+    <PackageReference Include="CK.ResourceSpace.Abstractions" Version="32.0.0-0.uc.4.ci.47" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Res\**\*" />

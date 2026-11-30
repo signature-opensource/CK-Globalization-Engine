@@ -1,6 +1,9 @@
-A build-time aspect that merges the translations of every package decorated with `[LocalePackage]` and generates the
-code that registers them per culture at startup.
+The engine of the "Globalization" singleton: it merges the translations of every package of an App decorated with an
+`ILocalePackageAttribute` and generates the code that registers them per culture at startup.
 
-It is an engine assembly, referenced by a build project, that merges the `Res/locales/*.jsonc` files of the packages.
-Main types: `GlobalizationAspect`, and `GlobalizationBinPathAspectConfiguration` whose `ActiveCultures` (a BCP47
-list) restricts the cultures, otherwise inferred from the locale files the packages ship.
+It is an engine assembly, referenced by a build project. Main types: `GlobalizationEngineAttributeImpl` (the ReaDI
+handler of `GlobalizationConfiguration`) and `GlobalizationSpace` (the packages of an App, a builder). The active
+cultures are the configured ones (`"Singletons": { "Globalization": { "ActiveCultures": "fr, en" } }`), otherwise the
+ones of the locale files the packages ship.
+
+See the [README](https://github.com/signature-opensource/CK-Globalization-Engine/blob/stable/CK.Globalization.Engine/README.md).

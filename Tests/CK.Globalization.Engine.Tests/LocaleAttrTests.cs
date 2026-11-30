@@ -22,17 +22,16 @@ public class LocaleAttrTests
     [Test]
     public async Task package_decorated_with_LocalePackage_is_discovered_without_manual_registration_Async()
     {
-        var config = TestHelper.CreateDefaultEngineConfiguration();
-        config.AddAspect( new GlobalizationAspectConfiguration() );
-        config.FirstBinPath.AddAspect( new GlobalizationBinPathAspectConfiguration { ActiveCultures = "fr" } );
-        config.FirstBinPath.Types.Add( typeof( GlobalizationTranslationInstaller ) );
         // Scan the fixture assembly the way a real app scans a referenced package assembly. We do NOT
-        // Types.Add( typeof( LocaleAttrPackage ) ): discovery must come solely from its [LocalePackage] attribute.
+        // Types.Add( typeof( LocaleAttrPackage ) ) nor typeof( GlobalizationConfiguration ): the package is a type
+        // of the fixture assembly, the "Globalization" singleton a type of CK.Globalization.Abstractions that it references.
         // Point the bin path at THIS test's output folder, where the referenced fixture assembly is copied.
+        var config = TestHelper.CreateDefaultEngineConfiguration();
+        config.FirstBinPath.Types.Add( typeof( GlobalizationTranslationInstaller ) );
         config.FirstBinPath.Path = AppContext.BaseDirectory;
         config.FirstBinPath.Assemblies.Add( "CK.Globalization.Engine.Tests.LocaleAttrFixture" );
 
-        var result = await config.RunSuccessfullyAsync();
+        var result = await GlobalizationTestHelper.RunSuccessfullyAsync( config, GlobalizationTestHelper.Ckonf( "\"fr\"" ) );
         var map = result.LoadMap();
         await using var services = map.CreateAutomaticServices();
 
@@ -47,16 +46,12 @@ public class LocaleAttrTests
     [Test]
     public async Task non_locale_package_resource_types_are_ignored_Async()
     {
-        var config = TestHelper.CreateDefaultEngineConfiguration();
-        config.AddAspect( new GlobalizationAspectConfiguration() );
-        config.FirstBinPath.AddAspect( new GlobalizationBinPathAspectConfiguration { ActiveCultures = "fr" } );
-        config.FirstBinPath.Types.Add( typeof( GlobalizationTranslationInstaller ) );
-        // PlainResourceGroupPackage is [EmbeddedResourceType] (NOT [LocalePackage]) and ships Res/locales/fr.jsonc.
+        // PlainResourceGroupPackage is [EmbeddedResourceType] (NOT an ILocalePackageAttribute) and ships Res/locales/fr.jsonc.
         // Even though it is registered and is an IResourceGroup, the engine must NOT merge its locales:
-        // selection is on [LocalePackage] only. This guards against regressing to the broad IResourceGroup scan.
-        config.FirstBinPath.Types.Add( typeof( PlainResourceGroupPackage ) );
+        // selection is on ILocalePackageAttribute only. This guards against regressing to the broad IResourceGroup scan.
+        var config = GlobalizationTestHelper.CreateConfiguration( typeof( PlainResourceGroupPackage ) );
 
-        var result = await config.RunSuccessfullyAsync();
+        var result = await GlobalizationTestHelper.RunSuccessfullyAsync( config, GlobalizationTestHelper.Ckonf( "\"fr\"" ) );
         var map = result.LoadMap();
         await using var services = map.CreateAutomaticServices();
 
@@ -64,7 +59,7 @@ public class LocaleAttrTests
         var fr = NormalizedCultureInfo.EnsureNormalizedCultureInfo( "fr" );
 
         var greeting = await s.TranslateAsync( new CodeString( fr, "Plain", "Engine.Plain.Greeting" ) );
-        // Not a [LocalePackage] => its fr.jsonc is ignored => falls back to the English code text.
+        // Not an ILocalePackageAttribute => its fr.jsonc is ignored => falls back to the English code text.
         greeting.Text.ShouldBe( "Plain" );
     }
 }
