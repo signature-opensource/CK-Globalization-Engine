@@ -15,7 +15,6 @@ namespace CK.Globalization;
 /// projected in the host's "appsettings.json".
 /// </summary>
 [AppAspect( "Globalization", TypeActivation.Optional )]
-[Configuration<GlobalizationAppAspectConfiguration>]
 public sealed class GlobalizationAppAspect : IAppAspectApply
 {
     /// <summary>
