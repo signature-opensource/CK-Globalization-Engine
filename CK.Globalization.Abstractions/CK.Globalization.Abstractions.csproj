@@ -5,9 +5,11 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
-    <!-- EngineAttribute, RequiredEngine, [ConfigurationSection], IConfigurationModel and [Compile]. -->
-    <PackageReference Include="CK.AppBuilder.Abstractions" Version="32.0.0-0.uc.4.ci.53" />
+    <!-- EngineAttribute, RequiredEngine, [ConfigurableSingleton], IConfigurableSingletonAutoService and [Compile]. -->
+    <PackageReference Include="CK.AppBuilder.Abstractions" Version="32.0.0-0.uc.4.ci.54" />
     <!-- IEmbeddedResourceTypeAttribute: the resource container of a package that carries locales. -->
     <PackageReference Include="CK.EmbeddedResources.Abstractions" Version="5.0.0-0.uc.1" />
+    <!-- NormalizedCultureInfo: the cultures of the "Globalization" singleton (GlobalizationConfiguration.Cultures). -->
+    <PackageReference Include="CK.Globalization" Version="8.0.0-0.uc.4.ci.60" />
   </ItemGroup>
 </Project>

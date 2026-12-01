@@ -12,8 +12,8 @@ public class GlobalizationConfigurationTests
 
     static GlobalizationConfiguration? Read( string json, UserMessageCollector collector )
     {
-        ConfigurationModelReader.TryRead<GlobalizationConfiguration>( ImmutableConfigurationSection.CreateFromJson( "Singletons", "Globalization", json ),
-                                                                      "Singletons:Globalization",
+        ConfigurationModelReader.TryRead<GlobalizationConfiguration>( ImmutableConfigurationSection.CreateFromJson( "App", "Globalization", json ),
+                                                                      "App:Globalization",
                                                                       collector,
                                                                       out var configuration );
         return configuration;
@@ -33,7 +33,7 @@ public class GlobalizationConfigurationTests
         var collector = Collector();
         Read( """{ "Cultures": "fr" }""", collector ).ShouldBeNull();
         collector.UserMessages.Single( m => m.Level == UserMessageLevel.Error ).Text
-                 .ShouldBe( "Unknown key 'Singletons:Globalization:Cultures': the keys of 'Singletons:Globalization' are ActiveCultures." );
+                 .ShouldBe( "Unknown key 'App:Globalization:Cultures': the keys of 'App:Globalization' are ActiveCultures." );
     }
 
     [Test]

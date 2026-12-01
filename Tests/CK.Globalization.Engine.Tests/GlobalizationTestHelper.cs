@@ -31,7 +31,7 @@ static class GlobalizationTestHelper
     /// <param name="activeCultures">The value of "ActiveCultures" (JSON): <c>"\"fr\""</c>, <c>"[ \"fr\", \"de\" ]"</c>.</param>
     /// <returns>The configuration.</returns>
     public static ImmutableConfigurationSection Ckonf( string activeCultures )
-        => ImmutableConfigurationSection.CreateFromJson( "ckonf", $$"""{ "App": { "Singletons": { "Globalization": { "ActiveCultures": {{activeCultures}} } } } }""" );
+        => ImmutableConfigurationSection.CreateFromJson( "ckonf", $$"""{ "App": { "Globalization": { "ActiveCultures": {{activeCultures}} } } }""" );
 
     /// <summary>
     /// Runs the engine with the configuration of the AppContext (null for none: the defaults).

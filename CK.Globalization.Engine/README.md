@@ -12,7 +12,7 @@ is what ships.
 activation). It has two actions:
 
 - `GlobalizationEngineAttributeImpl.StartSpace( monitor, app )` reads the configuration of the App
-  (`AppGenContext.TryReadConfiguration`: the Compile view of its `"Singletons:Globalization"`) and returns the
+  (`AppGenContext.TryReadConfiguration`: the Compile view of its `"Globalization"` section) and returns the
   `GlobalizationSpace` of the App with its packages: the types of the App that carry an `ILocalePackageAttribute`,
   whatever the attribute. The space is a builder: an action that takes it can register more packages
   (`GlobalizationSpace.RegisterPackage`).
@@ -59,13 +59,13 @@ The `ResSpace` itself is built later, after the culture set exists, because it c
 
 ## Configuration
 
-`GlobalizationConfiguration` is configured in the `"Singletons"` of an App of the builder's `ckonf.json`:
+`GlobalizationConfiguration` is configured by the root key `"Globalization"` of an App of the builder's `ckonf.json`:
 
 ```jsonc
-"Singletons": { "Globalization": { "ActiveCultures": "fr, fr-CA" } }   // Or an array of culture names.
+"Globalization": { "ActiveCultures": "fr, fr-CA" }   // Or an array of culture names.
 ```
 
-`GlobalizationEngineAttributeImpl.GetActiveCultures` splits each name on commas, trims, drops empties, deduplicates
+`GlobalizationConfiguration.Cultures` splits each name on commas, trims, drops empties, deduplicates
 case-insensitively and resolves each name through `NormalizedCultureInfo`. Configured cultures are a strict allowlist:
 the merge handler warns about and drops the locale files of the other cultures. `ActiveCultures` is a `Compile` value:
 the App builder burns it (it is never projected in the host's `appsettings.json`).

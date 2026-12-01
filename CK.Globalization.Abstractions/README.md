@@ -43,23 +43,27 @@ that is not a resource group fails the build.
 
 ## The "Globalization" singleton
 
-`GlobalizationConfiguration` is the "Globalization" singleton of an App: `[ConfigurationSection( "Globalization" )]`,
-and it is its own configuration model (an `IConfigurationModel`):
+`GlobalizationConfiguration` is the "Globalization" configurable singleton of an App
+(`[ConfigurableSingleton( "Globalization" )]`): a singleton service that is its own configuration model (an
+`IConfigurableSingletonAutoService`):
 
 ```csharp
-[ConfigurationSection( "Globalization" )]
+[ConfigurableSingleton( "Globalization" )]
 [GlobalizationEngine]
-public sealed class GlobalizationConfiguration : IConfigurationModel
+public sealed class GlobalizationConfiguration : IConfigurableSingletonAutoService
 {
     [Compile]
     public IReadOnlyList<string> ActiveCultures { get; init; } = [];
+
+    // Derived from ActiveCultures: not a key.
+    public IReadOnlyList<NormalizedCultureInfo> Cultures => ...
 }
 ```
 
-It is configured in the `"Singletons"` of an App of the builder's `ckonf.json`:
+It is configured by the root key `"Globalization"` of an App of the builder's `ckonf.json`:
 
 ```jsonc
-"Singletons": { "Globalization": { "ActiveCultures": "fr, en" } }   // Or an array of culture names.
+"Globalization": { "ActiveCultures": "fr, en" }   // Or an array of culture names.
 ```
 
 - **No activation:** it applies in every App whose type set holds it (an App that references a package that carries
@@ -67,9 +71,14 @@ It is configured in the `"Singletons"` of an App of the builder's `ckonf.json`:
 - **`ActiveCultures`** is a `Compile` value: the build merges the translations of these cultures, and only them (a strict
   allowlist). When empty, the active cultures are the ones of the locale files of the packages
   (`Res/locales/{culture}.jsonc`).
+- **`Cultures`** are the configured `ActiveCultures` as `NormalizedCultureInfo` (each name split on commas, trimmed,
+  deduplicated). It is a derived property: a property without a public setter is never a key of the configuration.
+- **A service of the App:** the generated code creates it, sets its values and registers it: whoever depends on it
+  receives it configured.
 - **`[GlobalizationEngine]`** (`GlobalizationEngineAttribute`) binds it to its engine handler.
 
 ## Requires.
 
-- `CK.AppBuilder.Abstractions` for the engine attribute, `[ConfigurationSection]`, `IConfigurationModel` and
-  `[Compile]`, and `CK.EmbeddedResources.Abstractions` for `IEmbeddedResourceTypeAttribute`.
+- `CK.AppBuilder.Abstractions` for the engine attribute, `[ConfigurableSingleton]`, `IConfigurableSingletonAutoService`
+  and `[Compile]`, `CK.EmbeddedResources.Abstractions` for `IEmbeddedResourceTypeAttribute` and `CK.Globalization` for
+  `NormalizedCultureInfo`.

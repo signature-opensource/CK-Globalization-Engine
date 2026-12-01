@@ -31,7 +31,7 @@ public sealed class GlobalizationEngineAttributeImpl : EngineAttributeImpl<ICach
     [ReaDI]
     public GlobalizationSpace? StartSpace( IActivityMonitor monitor, AppGenContext app )
     {
-        if( !app.TryReadConfiguration<GlobalizationConfiguration>( monitor, DecoratedItem, out var configuration ) ) return null;
+        if( !app.TryReadConfiguration<GlobalizationConfiguration>( monitor, out var configuration ) ) return null;
         var space = new GlobalizationSpace( configuration ?? new GlobalizationConfiguration(),
                                             new ResSpaceConfiguration( app.Group.TypeCache, app.Contains ) );
         // All the packages are registered to report all the errors.
@@ -75,7 +75,7 @@ public sealed class GlobalizationEngineAttributeImpl : EngineAttributeImpl<ICach
 
         // The configured cultures restrict (a strict allowlist: the merge handler warns about and drops the files of the
         // other cultures); otherwise they are sniffed from the locale files of the packages.
-        var configured = GetActiveCultures( space.Configuration );
+        var configured = space.Configuration.Cultures;
         var actives = configured.Count > 0 ? configured : SniffActiveCultures( monitor, spaceData );
         var activeSet = new ActiveCultureSet( actives );
 
@@ -114,22 +114,6 @@ public sealed class GlobalizationEngineAttributeImpl : EngineAttributeImpl<ICach
             return;
         }
         EmitInstaller( monitor, app.Code, data );
-    }
-
-    /// <summary>
-    /// Gets the configured active cultures: the names (a name may be a comma separated list) trimmed and deduplicated
-    /// (case insensitive), as <see cref="NormalizedCultureInfo"/>.
-    /// </summary>
-    /// <param name="configuration">The configuration.</param>
-    /// <returns>The configured cultures (empty when none is configured).</returns>
-    public static IReadOnlyList<NormalizedCultureInfo> GetActiveCultures( GlobalizationConfiguration configuration )
-    {
-        Throw.CheckNotNullArgument( configuration );
-        return configuration.ActiveCultures
-                            .SelectMany( n => n.Split( ',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries ) )
-                            .Distinct( StringComparer.OrdinalIgnoreCase )
-                            .Select( NormalizedCultureInfo.EnsureNormalizedCultureInfo )
-                            .ToArray();
     }
 
     /// <summary>

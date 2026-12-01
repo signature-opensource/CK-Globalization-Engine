@@ -23,7 +23,7 @@ public sealed class GlobalizationSpace
     }
 
     /// <summary>
-    /// Gets the configuration of the App (the Compile view of its <c>"Singletons:Globalization"</c>).
+    /// Gets the configuration of the App (the Compile view of its <c>"Globalization"</c> section).
     /// </summary>
     public GlobalizationConfiguration Configuration => _configuration;
 
