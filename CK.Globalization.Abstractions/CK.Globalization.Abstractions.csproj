@@ -6,10 +6,10 @@
   </PropertyGroup>
   <ItemGroup>
     <!-- EngineAttribute, RequiredEngine, [ConfigurableSingleton], IConfigurableSingletonAutoService and [Compile]. -->
-    <PackageReference Include="CK.Abstractions" Version="32.0.0-0.uc.4.ci.55" />
+    <PackageReference Include="CK.Abstractions" Version="33.0.0-0.uc.4.ci.1" />
     <!-- IEmbeddedResourceTypeAttribute: the resource container of a package that carries locales. -->
     <PackageReference Include="CK.EmbeddedResources.Abstractions" Version="5.0.0-0.uc.1" />
     <!-- NormalizedCultureInfo: the cultures of the "Globalization" singleton (GlobalizationConfiguration.Cultures). -->
-    <PackageReference Include="CK.Globalization" Version="8.0.0-0.uc.4.ci.61" />
+    <PackageReference Include="CK.Globalization" Version="8.0.0-0.uc.4.ci.62" />
   </ItemGroup>
 </Project>
