@@ -79,6 +79,6 @@ It is configured by the root key `"Globalization"` of an App of the builder's `c
 
 ## Requires.
 
-- `CK.AppBuilder.Abstractions` for the engine attribute, `[ConfigurableSingleton]`, `IConfigurableSingletonAutoService`
+- `CK.Abstractions` for the engine attribute, `[ConfigurableSingleton]`, `IConfigurableSingletonAutoService`
   and `[Compile]`, `CK.EmbeddedResources.Abstractions` for `IEmbeddedResourceTypeAttribute` and `CK.Globalization` for
   `NormalizedCultureInfo`.
