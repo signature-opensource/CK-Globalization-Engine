@@ -44,13 +44,12 @@ that is not a resource group fails the build.
 ## The "Globalization" singleton
 
 `GlobalizationConfiguration` is the "Globalization" singleton of an App: `[ConfigurationSection( "Globalization" )]`,
-and it is its own configuration model (`[ConfigurationModel]`):
+and it is its own configuration model (an `IConfigurationModel`):
 
 ```csharp
 [ConfigurationSection( "Globalization" )]
-[ConfigurationModel]
 [GlobalizationEngine]
-public sealed class GlobalizationConfiguration
+public sealed class GlobalizationConfiguration : IConfigurationModel
 {
     [Compile]
     public IReadOnlyList<string> ActiveCultures { get; init; } = [];
@@ -72,5 +71,5 @@ It is configured in the `"Singletons"` of an App of the builder's `ckonf.json`:
 
 ## Requires.
 
-- `CK.AppBuilder.Abstractions` for the engine attribute, `[ConfigurationSection]`, `[ConfigurationModel]` and
+- `CK.AppBuilder.Abstractions` for the engine attribute, `[ConfigurationSection]`, `IConfigurationModel` and
   `[Compile]`, and `CK.EmbeddedResources.Abstractions` for `IEmbeddedResourceTypeAttribute`.

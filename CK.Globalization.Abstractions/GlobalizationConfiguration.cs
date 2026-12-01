@@ -17,9 +17,8 @@ namespace CK.Globalization;
 /// </para>
 /// </summary>
 [ConfigurationSection( "Globalization" )]
-[ConfigurationModel]
 [GlobalizationEngine]
-public sealed class GlobalizationConfiguration
+public sealed class GlobalizationConfiguration : IConfigurationModel
 {
     /// <summary>
     /// Gets the active cultures of the App: the cultures whose translations are merged (a comma separated string or an
