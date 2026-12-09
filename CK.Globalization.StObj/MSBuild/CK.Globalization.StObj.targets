@@ -1,6 +1,0 @@
-<Project>
-  <Target Name="CK_Globalization_StObj_IsDeprecated" BeforeTargets="ResolveAssemblyReferences">
-    <Error Code="CKDEPRECATED"
-           Text="Package 'CK.Globalization.StObj' is deprecated and must be replaced by 'CK.Globalization.Abstractions': see https://github.com/signature-opensource/CK-Globalization-Engine/blob/stable/CK.Globalization.Abstractions/README.md." />
-  </Target>
-</Project>

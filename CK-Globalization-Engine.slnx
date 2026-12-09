@@ -11,5 +11,4 @@
   </Folder>
   <Project Path="CK.Globalization.Abstractions/CK.Globalization.Abstractions.csproj" />
   <Project Path="CK.Globalization.Engine/CK.Globalization.Engine.csproj" />
-  <Project Path="CK.Globalization.StObj/CK.Globalization.StObj.csproj" />
 </Solution>
