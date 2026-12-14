@@ -60,7 +60,7 @@ public sealed class GlobalizationConfiguration : IConfigurableSingletonAutoServi
 }
 ```
 
-It is configured by the root key `"Globalization"` of an App of the builder's `ckonf.json`:
+It is configured by the root key `"Globalization"` of an App of the builder's `ckonf.jsonc`:
 
 ```jsonc
 "Globalization": { "ActiveCultures": "fr, en" }   // Or an array of culture names.

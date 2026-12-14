@@ -59,7 +59,7 @@ The `ResSpace` itself is built later, after the culture set exists, because it c
 
 ## Configuration
 
-`GlobalizationConfiguration` is configured by the root key `"Globalization"` of an App of the builder's `ckonf.json`:
+`GlobalizationConfiguration` is configured by the root key `"Globalization"` of an App of the builder's `ckonf.jsonc`:
 
 ```jsonc
 "Globalization": { "ActiveCultures": "fr, fr-CA" }   // Or an array of culture names.

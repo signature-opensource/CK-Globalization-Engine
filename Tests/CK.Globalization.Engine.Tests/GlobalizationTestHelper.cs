@@ -25,7 +25,7 @@ static class GlobalizationTestHelper
     }
 
     /// <summary>
-    /// The configuration of the AppContext (a "ckonf.json") whose single App configures the active cultures of the
+    /// The configuration of the AppContext (a "ckonf.jsonc") whose single App configures the active cultures of the
     /// "Globalization" singleton.
     /// </summary>
     /// <param name="activeCultures">The value of "ActiveCultures" (JSON): <c>"\"fr\""</c>, <c>"[ \"fr\", \"de\" ]"</c>.</param>
